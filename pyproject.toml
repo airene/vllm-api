@@ -28,8 +28,8 @@ requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [[tool.uv.index]]
-name = "tsinghua"
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+name = "ustc"
+url = "https://mirrors.ustc.edu.cn/pypi/simple"
 default = true
 
 [tool.pytest.ini_options]
