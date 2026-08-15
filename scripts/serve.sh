@@ -18,6 +18,7 @@ export TRANSFORMERS_OFFLINE=1
 
 echo "Starting ${SERVED_MODEL_NAME} from ${MODEL_DIR}"
 echo "OpenAI base URL: http://${VLLM_HOST}:${VLLM_PORT}/v1"
+echo "Attention backend: ${ATTENTION_BACKEND}"
 
 cd "${PROJECT_ROOT}"
 exec uv run --frozen --extra server vllm serve "${MODEL_DIR}" \
@@ -26,9 +27,9 @@ exec uv run --frozen --extra server vllm serve "${MODEL_DIR}" \
     --port "${VLLM_PORT}" \
     --quantization awq \
     --dtype half \
+    --attention-backend "${ATTENTION_BACKEND}" \
     --reasoning-parser qwen3 \
     --generation-config vllm \
     --max-model-len "${MAX_MODEL_LEN}" \
     --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION}" \
     --max-num-seqs "${MAX_NUM_SEQS}"
-
