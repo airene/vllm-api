@@ -12,7 +12,7 @@ vLLM 自带的 OpenAI-compatible API，不增加外层 FastAPI。
 - 初始上下文：8192 tokens，优先保证 T4 上可稳定启动。
 - Python：3.12，由 uv 管理。
 - 推理栈：vLLM 0.19.1、PyTorch 2.10.0、CUDA 12.8 runtime。
-- Python 包：通过中科大 PyPI 镜像安装。
+- Python 包：通过阿里云 PyPI 镜像安装。
 - 模型：只从 ModelScope 下载到服务器本地，不提交到 Git。
 
 ## 服务器准备
