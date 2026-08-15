@@ -11,6 +11,7 @@ vLLM 自带的 OpenAI-compatible API，不增加外层 FastAPI。
 - 思考模式：每个请求通过 `chat_template_kwargs.enable_thinking` 开关。
 - 初始上下文：8192 tokens，优先保证 T4 上可稳定启动。
 - Python：3.12，由 uv 管理。
+- 推理栈：vLLM 0.19.1、PyTorch 2.10.0、CUDA 12.8 runtime。
 - Python 包：通过中科大 PyPI 镜像安装。
 - 模型：只从 ModelScope 下载到服务器本地，不提交到 Git。
 
@@ -28,7 +29,10 @@ uv sync --extra server --locked
 ```
 
 检查脚本会显示 GPU、驱动、内存和磁盘信息。项目将 vLLM 固定为 Linux x86_64
-服务器依赖，因此开发机执行普通 `uv sync` 不会安装 vLLM。
+服务器依赖，因此开发机执行普通 `uv sync` 不会安装 vLLM。当前服务器的
+`575.57.08` 驱动可运行锁定的 CUDA 12.8 runtime；不要直接把 vLLM 升到 0.20.0
+或更高版本，因为这些版本会通过 PyTorch 2.11 带入 CUDA 13，CUDA 13 在 Linux
+上要求至少 580 系列驱动。升级 vLLM 时需要一起复核驱动和锁文件。
 
 如需调整默认配置：
 
@@ -156,4 +160,3 @@ vLLM 内部的 FastAPI/Pydantic 层负责接收 OpenAI 请求，Chat Template �
 `messages` 转成 Qwen3 的 token 输入，`SamplingParams` 处理采样参数，推理引擎负责
 调度和执行，`qwen3` reasoning parser 再把 `<think>` 内容转换为统一的
 `reasoning` 字段。因此本项目无需重复实现 FastAPI 代理层。
-

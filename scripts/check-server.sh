@@ -33,6 +33,16 @@ if command -v nvidia-smi >/dev/null 2>&1; then
     echo
     echo "GPU:"
     nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
+    driver_version="$(nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -n 1)"
+    minimum_driver_version="525.60.13"
+    oldest_version="$(printf '%s\n%s\n' "${minimum_driver_version}" "${driver_version}" | sort -V | head -n 1)"
+    if [[ "${oldest_version}" != "${minimum_driver_version}" ]]; then
+        echo "ERROR: NVIDIA driver ${driver_version} is too old for the locked CUDA 12.8 runtime." >&2
+        echo "       Required driver: ${minimum_driver_version} or newer." >&2
+        failed=1
+    else
+        echo "Driver is compatible with the locked CUDA 12.8 runtime."
+    fi
     if ! nvidia-smi --query-gpu=name --format=csv,noheader | grep -q "Tesla T4"; then
         echo "WARNING: Tesla T4 was not detected; review the deployment parameters." >&2
     fi
@@ -53,5 +63,4 @@ if [[ "${failed}" -ne 0 ]]; then
 fi
 
 echo
-echo "Static server checks passed. Run uv sync, then download and serve the model."
-
+echo "Static server checks passed. Run uv sync --extra server --locked, then download and serve the model."
