@@ -1,0 +1,13 @@
+version: 2
+
+updates:
+  - package-ecosystem: "uv"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # Keep security alerts, but do not open routine dependency upgrade PRs.
+    open-pull-requests-limit: 0
+    ignore:
+      # This deployment is validated with vLLM 0.19.1, PyTorch 2.10.0 and
+      # CUDA 12.8. Upgrading vLLM requires a manual driver compatibility review.
+      - dependency-name: "vllm"

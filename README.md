@@ -34,7 +34,9 @@ uv sync --extra server --locked
 服务器依赖，因此开发机执行普通 `uv sync` 不会安装 vLLM。当前服务器的
 `575.57.08` 驱动可运行锁定的 CUDA 12.8 runtime；不要直接把 vLLM 升到 0.20.0
 或更高版本，因为这些版本会通过 PyTorch 2.11 带入 CUDA 13，CUDA 13 在 Linux
-上要求至少 580 系列驱动。升级 vLLM 时需要一起复核驱动和锁文件。
+上要求至少 580 系列驱动。`pyproject.toml` 使用 `vllm==0.19.1` 精确锁定版本，
+`.github/dependabot.yml` 也会忽略 vLLM 自动升级；以后升级时需要一起复核驱动、
+PyTorch/CUDA 依赖和锁文件。
 
 如需调整默认配置：
 
