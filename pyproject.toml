@@ -11,7 +11,7 @@ dependencies = [
 
 [project.optional-dependencies]
 server = [
-    "vllm==0.24.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "vllm==0.26.0; sys_platform == 'linux' and platform_machine == 'x86_64'",
 ]
 
 [dependency-groups]
