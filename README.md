@@ -12,6 +12,7 @@ vLLM 自带的 OpenAI-compatible API，不增加外层 FastAPI。
 - 初始上下文：8192 tokens，优先保证 T4 上可稳定启动。
 - Python：3.12，由 uv 管理。
 - 推理栈：vLLM 0.19.1、PyTorch 2.10.0、CUDA 12.8 runtime。
+- 量化 kernel：`awq_marlin`，使用适配 T4 的 Marlin kernel 加速 AWQ INT4。
 - Attention 后端：`TRITON_ATTN`，兼容 T4，且不要求服务器安装完整 CUDA Toolkit。
 - Python 包：通过中科大 PyPI 镜像安装。
 - 模型：只从 ModelScope 下载到服务器本地，不提交到 Git。
@@ -72,7 +73,7 @@ served model: local-chat
 Hugging Face。关键参数为：
 
 ```text
---quantization awq
+--quantization awq_marlin
 --dtype half
 --attention-backend TRITON_ATTN
 --reasoning-parser qwen3
@@ -84,6 +85,7 @@ Hugging Face。关键参数为：
 T4 的计算能力为 7.5，不能使用要求计算能力至少为 8.0 的 FlashAttention 2。vLLM
 自动选择 FlashInfer 时，某些 attention 形状会尝试通过 `nvcc` 即时编译。本项目
 固定使用支持 T4 的 Triton attention，避免依赖服务器上的完整 CUDA Toolkit。
+模型的 AWQ 配置为 INT4、group size 128、zero point，满足 AWQ Marlin 的转换条件。
 
 ## 调用 API
 

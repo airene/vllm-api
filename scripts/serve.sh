@@ -25,7 +25,7 @@ exec uv run --frozen --extra server vllm serve "${MODEL_DIR}" \
     --served-model-name "${SERVED_MODEL_NAME}" \
     --host "${VLLM_HOST}" \
     --port "${VLLM_PORT}" \
-    --quantization awq \
+    --quantization awq_marlin \
     --dtype half \
     --attention-backend "${ATTENTION_BACKEND}" \
     --reasoning-parser qwen3 \
