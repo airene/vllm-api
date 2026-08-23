@@ -29,6 +29,8 @@ exec uv run --frozen --extra server vllm serve "${MODEL_DIR}" \
     --dtype half \
     --attention-backend "${ATTENTION_BACKEND}" \
     --reasoning-parser qwen3 \
+    --enable-auto-tool-choice \
+    --tool-call-parser hermes \
     --generation-config vllm \
     --max-model-len "${MAX_MODEL_LEN}" \
     --gpu-memory-utilization "${GPU_MEMORY_UTILIZATION}" \

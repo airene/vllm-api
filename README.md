@@ -9,7 +9,7 @@ vLLM 自带的 OpenAI-compatible API，不增加外层 FastAPI。
 - API：vLLM 的 `/v1/chat/completions`。
 - 模型别名：`local-chat`，以后替换权重时客户端无需修改。
 - 思考模式：每个请求通过 `chat_template_kwargs.enable_thinking` 开关。
-- 初始上下文：8192 tokens，优先保证 T4 上可稳定启动。
+- 上下文长度：32768 tokens，用于验证长上下文 API 接入；相比 8192 会占用更多 KV cache。
 - Python：3.12，由 uv 管理。
 - 推理栈：vLLM 0.19.1、PyTorch 2.10.0、CUDA 12.8 runtime。
 - 量化 kernel：`awq_marlin`，使用适配 T4 的 Marlin kernel 加速 AWQ INT4。
@@ -79,7 +79,9 @@ Hugging Face。关键参数为：
 --dtype half
 --attention-backend TRITON_ATTN
 --reasoning-parser qwen3
---max-model-len 8192
+--enable-auto-tool-choice
+--tool-call-parser hermes
+--max-model-len 32768
 --gpu-memory-utilization 0.90
 --max-num-seqs 4
 ```
@@ -88,6 +90,15 @@ T4 的计算能力为 7.5，不能使用要求计算能力至少为 8.0 的 Flas
 自动选择 FlashInfer 时，某些 attention 形状会尝试通过 `nvcc` 即时编译。本项目
 固定使用支持 T4 的 Triton attention，避免依赖服务器上的完整 CUDA Toolkit。
 模型的 AWQ 配置为 INT4、group size 128、zero point，满足 AWQ Marlin 的转换条件。
+
+接入调试期间可在 `config/server.env` 中启用完整 API 响应日志：
+
+```dotenv
+VLLM_DEBUG_LOG_API_SERVER_RESPONSE=true
+```
+
+重启后，非流式响应会以 `response_body={...}` 输出到启动终端；流式响应会输出
+各个 SSE 响应片段。响应可能包含用户输入、推理过程和模型输出，不应在生产环境启用。
 
 ## 调用 API
 
